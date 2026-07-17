@@ -17,6 +17,7 @@ if (!is_numeric($score) || strpos($score, '.') !== false) {
     exit;
 }
 
+
 if ($score < 0) {
     echo json_encode(["success" => false, "data" => "score is below zero"]);
     exit;
