@@ -12,17 +12,26 @@
             $user = $pdo->query("SELECT * FROM `users` WHERE `username` = '{$_SESSION['user']}'")->fetch();
             if($_SERVER['REQUEST_METHOD'] === "POST"){
                 if($_FILES['header']['tmp_name']){
-                    $ext = ['jpeg/image'=>'.jpg','png/image'=>'.png','gif/image'=>'.gif']
-                    [(new finfo(FILEINFO_MIME_TYPE))->file("./assets/img/profile/")] ?? '.jpg';
-                    $filename = $_SESSION['username'] . "_1" . $ext;
-                    move_uploaded_file("./assets/img/profile/$filename");
-                    echo $filename;
+                    $ext = ['image/jpeg'=>'.jpg','image/png'=>'.png','image/gif'=>'.gif']
+                    [(new finfo(FILEINFO_MIME_TYPE))->file($_FILES['header']['tmp_name'])] ?? '.jpg';
+                    $filename = $_SESSION['user'] . "_1" . $ext;
+                    $ok = move_uploaded_file($_FILES['header']['tmp_name'],"./assets/img/profile/$filename");
+                    if($ok){
+                        $pdo->exec("UPDATE `users` SET `img` = '$filename' WHERE `username`= '{$_SESSION['user']}'");
+                        echo "<script>location='profile.php'</script>";
+                        exit();
+                    } else {
+                        echo "<script>alert('頭像上傳處理失敗');</script>";
+                    }
+                    // echo $filename;
                     // 尚未完成頭像實作
                 }
-                if(!isset($bio)){
+                if(isset($_POST['bio'])){
                     $bio = $_POST['bio'];
-                    $pdo->query("UPDATE `users` SET `bio` = '$bio' WHERE `users`.`username` = '{$_SESSION['user']}'");
+                    $pdo->query("UPDATE `users` SET `bio` = '$bio'  WHERE `users`.`username` = '{$_SESSION['user']}'");
                     echo "<script>location.href='./profile.php'</script>";
+                }else{
+                    echo "<script>alert('簡介更新失敗');</script>";
                 }
             }
             // print_r($_SERVER);
@@ -30,8 +39,8 @@
        <section class="profile-header m-5">
         <form method="post" enctype="multipart/form-data">
             <label for="file">
-                <input type="file" name="header" id="file" class="d-none" >
-                <img src="./assets/img/profile/<?=$user['img']?>" width="100" height="120" class="profile-avatar" onchange="this.form.submit()">
+                <input type="file" name="header" id="file" class="d-none" onchange="this.form.submit()">
+                <img src="./assets/img/profile/<?=$user['img']?>" width="100" height="120" class="profile-avatar">
             </label>
         </form>    
             <div class="profile-username"><?= $_SESSION['user'] ?></div>
@@ -45,7 +54,7 @@
         <section class="profile-articles">
             <?php
             $articles = $pdo->query("SELECT * FROM `articles` WHERE `WP` = '{$_SESSION['user']}'")->fetchAll();
-            if($articles < 1){ ?>
+            if(count($articles) < 1){ ?>
                 <div class="empty-articles-message">目前尚無文章</div>
             <?php }else{
             foreach($articles as $article){

@@ -11,7 +11,7 @@ header('Content-Type: application/json; charset=utf-8');
 $game_id = 1;   // 本資料夾對應的遊戲 id
 
 try {
-    $dsn = 'mysql:host=localhost;dbname=db21;charset=utf8mb4';
+    $dsn = 'mysql:host=localhost;dbname=web02_03;charset=utf8mb4';
     $pdo = new PDO($dsn, 'root', '');
 
     // 分數由高到低排序；同分時較早建立者排前面

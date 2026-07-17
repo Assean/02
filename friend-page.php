@@ -45,12 +45,14 @@
             AND
             `status` = 'friend'
             ")->fetch();
+            $not_add_friend = $pdo->query("SELECT * FROM ``")->fetch();
             if($friend_table > 1){ ?>
-                <button class="reject-request-button btn btn-danger" onclick="location.href='./api/friend_del.php?send_user=>&you_user=&status='">移除好友</button>
+                    <button class="reject-request-button btn btn-danger" onclick="location.href='./api/friend_del.php?send_user=>&you_user=&status='">移除好友</button>
+                <?php }elseif(){ ?>
                 <?php }else{ ?>
                     <button class="reject-request-button btn btn-info" onclick="location.href='./api/friend_add.php?send_user=<?=$_SESSION['user']?>&you_user=<?=$username?>'">申請好友</button>
-            <?php } ?>
-    </div>
+                <?php } ?>
+            </div>
 
     </div>
 

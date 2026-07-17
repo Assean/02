@@ -25,22 +25,44 @@
             ?>
        </div>
        <section class="game-area">
-           <?php if($id == 1){ ?>
-            <iframe src="./assets/games/1/" width="500" height="500" frameborder="0" class="game-frame"></iframe>
-            <?php }elseif($id == 2){ ?>
-                <iframe src="./assets/games/2/" width="500" height="500" frameborder="0" class="game-frame"></iframe>
-                    
-            <?php }elseif($id == 3){ ?>
-                <iframe src="./assets/games/3/" width="500" height="500" frameborder="0" class="game-frame"></iframe>
-                    
-            <?php }elseif($id == 4){ ?>
-                <iframe src="./assets/games/4/" width="500" height="500" frameborder="0" class="game-frame"></iframe>
-                      
-            <?php }else{ ?>
-                <iframe src="./assets/games/5/" width="500" height="500" frameborder="0" class="game-frame"></iframe>
-                    
-            <?php } ?>
+                <iframe src="./assets/games/<?=$id?>/" width="500" height="500" frameborder="0" class="game-frame"></iframe>               
        </section>
+       <aside class="game-leaderboard">
+            <div class="leaderboard-title"></div>
+            <?php  
+                $api_url = "http://localhost/competition/56J17_N/web02_20260714/assets/games/$id/api/pull_score.php";
+                $scores = json_decode(@file_get_contents($api_url),true);
+                if(!$scores){
+            ?>
+            <div class="h1 null-soc">目前尚無分數</div>
+            <?php }else{ ?>
+            <table border>
+            <div class="leaderboard-item">
+                <div class="player-rank">
+                        <tr>
+                            <td>名次</td>
+                            <td>玩家</td>
+                            <td>分數</td>
+                        </tr>
+                    </div>
+                </div>
+
+
+                <?php $num = 1;foreach($scores as $score){ ?>
+                <div class="leaderboard-item">
+                    <div class="player-rank">
+                        <tr>
+                            <td><?=$num++   ?></td>
+                            <td><?=$score['玩家名稱']?></td>
+                            <td><?=$score['分數']?></td>
+                        </tr>
+                    </div>
+                </div>
+                <?php } ?>
+
+            </table>
+            <?php } ?>
+       </aside>
     </div>
 </body>
 </html>
