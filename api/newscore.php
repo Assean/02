@@ -5,7 +5,8 @@ header('Content-Type: application/json; charset=utf-8');
 
 if (!isset($_GET['gameid']) || !isset($_GET['user']) || !isset($_GET['score'])) {
     echo json_encode(["success" => false, "data" => "request query params not found"]);
-    exit;
+    exit;<button class="btn btn-success" onclick="location.href='?action=csv'">下載 CSV</button>
+            <button class="btn btn-warning text-white" onclick="location.href='?action=json'">下載 JSON</button>
 }
 
 $gameid = $_GET['gameid'];
